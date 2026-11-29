@@ -1,0 +1,13 @@
+# Install PyTorch for your CPU or CUDA environment first. See README.md.
+accelerate
+coloredlogs
+numpy
+pandas
+pyarrow
+PyWavelets
+PyYAML
+requests
+scikit-learn
+scipy
+torchdiffeq
+tqdm
