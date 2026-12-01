@@ -104,39 +104,6 @@ Use the training run's `configs.yaml` to match the dataset, model widths, wavele
 
 The `mmsncde_*` settings and the `layers/MMSNCDE/` package retain their names. Revised checkpoint loading checks all parameter keys and shapes, including the saved training-derived channel timescales.
 
-## Configuration
-
-The table describes the revised benchmark launcher. The explicit Python commands in this README set the same model dimensions and solver.
-
-
-| Option                                     | Launcher value | Effect                                                                                                                                               |
-| ------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--mmsncde_levels`                         | `3`            | Haar detail levels. The coarse band adds one NCDE branch.                                                                                            |
-| `--mmsncde_hidden_channels`                | `128`          | Latent dimension of each historical branch and of the fused state.                                                                                   |
-| `--mmsncde_vector_field_width`             | `256`          | Hidden width of each historical FiLM field.                                                                                                          |
-| `--mmsncde_missingness_embedding_channels` | `64`           | Dimension of the shared gap and recency embedding.                                                                                                   |
-| `--mmsncde_readout_width`                  | `128`          | Hidden width of the future drift in the revised model.                                                                                               |
-| `--mmsncde_grid_size`                      | `0`            | Uses the configured input length. For irregular datasets this is the loader's padded history length. Set a grid size of at least two to override it. |
-| `--mmsncde_solver`                         | `midpoint`     | Integration method. Other supported choices are`rk4` and adaptive `dopri5`.                                                                          |
-
-The revised path uses direct differentiation through the solvers. `--mmsncde_denoising_levels` controls the separate denoising depth in the legacy model. In the revised model, all detail bands selected by `--mmsncde_levels` receive adaptive shrinkage.
-
-## Python inputs
-
-Use `from models.ResoPath import Model` to access the PyTorch adapter. For timestamp-driven forecasting, supply these tensors to an initialized model with loaded weights.
-
-
-| Argument                       | Shape                   | Meaning                                                                      |
-| ------------------------------ | ----------------------- | ---------------------------------------------------------------------------- |
-| `x`                            | `[B, N, D]`             | Historical values for`D` channels.                                           |
-| `x_mask`                       | `[B, N, D]`             | Boolean or binary observation mask. An observed zero has mask value 1.       |
-| `x_mark`                       | `[B, N]` or `[B, N, 1]` | Historical timestamps.                                                       |
-| `history_start`, `history_end` | `[B]` each              | Observation window boundaries in the same time coordinate as the timestamps. |
-| `y_mark`                       | `[B, K]` or `[B, K, 1]` | Query timestamps at or after the end of the history window.                  |
-| `x_time_valid`, `y_time_valid` | `[B, N]` and `[B, K]`   | Optional row masks for padded histories and queries.                         |
-
-The revised model returns a dictionary containing `pred` with shape `[B, K, c_out]` in the supplied query order. For training or scoring, pass `y` and `y_mask` as the target values and per-channel target mask. The stock dataset collator supplies the timestamp boundaries and row masks during benchmark runs.
-
 ## Benchmarks
 
 
