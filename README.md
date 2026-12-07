@@ -1,6 +1,6 @@
 # ResoPath
 
-**Continuous-time forecasting for irregular multivariate time series**
+**Continuous-time forecasting for irregular multivariate time series - ICLR 2027 (Manuscript)**
 
 ResoPath takes irregular observations, their timestamps, and per-variable observation masks. It learns separate continuous paths for slow trends and fast changes, then forecasts at the future timestamps you request. The public model name is `ResoPath`.
 
@@ -16,14 +16,7 @@ Run the examples from the repository root in Bash. The example of USHCN workflow
 
 ### Install
 
-Create an environment if you need one.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-```
-
-Install a PyTorch build compatible with your machine, then install the USHCN dependencies below. [PyTorch installation instructions](https://pytorch.org/get-started/locally/)
+We recommend Python 3.12. Install a PyTorch build compatible with your machine, then install the USHCN dependencies below. [PyTorch installation instructions](https://pytorch.org/get-started/locally/)
 
 ```bash
 python -m pip install -r requirements.txt
@@ -31,7 +24,7 @@ python -m pip install -r requirements.txt
 
 The install includes `PyWavelets`, which Python imports as `pywt`. Install `wandb` for experiment tracking or `ptflops` for the optional FLOP profiler.
 
-### Train on USHCN
+### E.g. Train on USHCN
 
 ```bash
 bash scripts/ResoPath/USHCN.sh
