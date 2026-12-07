@@ -8,7 +8,7 @@ ResoPath takes irregular observations, their timestamps, and per-variable observ
 
 ## How it works
 
-[View the ResoPath architecture (PDF)](assets/resopath-architecture.pdf)
+[Diagram](assets/resopath-architecture.png)
 
 ## Quick start
 
