@@ -16,13 +16,11 @@ Run the examples from the repository root in Bash. The example of USHCN workflow
 
 ### Install
 
-We recommend Python 3.12. Install a PyTorch build compatible with your machine, then install the USHCN dependencies below. [PyTorch installation instructions](https://pytorch.org/get-started/locally/)
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The install includes `PyWavelets`, which Python imports as `pywt`. Install `wandb` for experiment tracking or `ptflops` for the optional FLOP profiler.
 
 ### E.g. Train on USHCN
 
