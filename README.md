@@ -131,4 +131,4 @@ Set `RESOPATH_ARCHITECTURE=legacy` when launching an irregular benchmark with th
 
 *ResoPath: Disentangling Multi-Scale Continuous Paths with Missingness-Aware NCDEs for Irregular Time Series Forecasting*
 
-Submitted at ICLR 2027
+Accepted to ICLR 2027
