@@ -1,6 +1,6 @@
 # ResoPath
 
-**Continuous-time forecasting for irregular multivariate time series - ICLR 2027 (Manuscript)**
+**Continuous-time forecasting for irregular multivariate time series - ICLR 2027 (Accepted)**
 
 ResoPath takes irregular observations, their timestamps, and per-variable observation masks. It learns separate continuous paths for slow trends and fast changes, then forecasts at the future timestamps you request. The public model name is `ResoPath`.
 
